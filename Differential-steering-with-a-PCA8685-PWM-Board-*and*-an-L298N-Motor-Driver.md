@@ -61,11 +61,13 @@ Add this option to the `DRIVE_TRAIN_TYPE` configurations in the file `manage.py`
         V.add(right_motor, inputs=['right_motor_speed'])
 
 Remember to change the configuration file `myconfig.py` to use the camera option "WEBCAM":
+    # #CAMERA
+    CAMERA_TYPE = "WEBCAM"
 
-    DRIVE_TRAIN_TYPE = "PWM_TWO_WHEEL" # SERVO_ESC|DC_STEER_THROTTLE|DC_TWO_WHEEL|SERVO_HBRIDGE_PWM
+As well as the drive train option that we created:
+    DRIVE_TRAIN_TYPE = "PWM_TWO_WHEEL"
 
-As well as the drive train option that we created as well as the correct channels:
-
+And the correct channel for each motor:
     RIGHT_SPD_CHANNEL  = 8 
     RIGHT_FWD_CHANNEL  = 9 
     RIGHT_BWD_CHANNEL  = 10
