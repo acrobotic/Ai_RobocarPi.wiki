@@ -21,7 +21,7 @@ Add this class to the file located at `donkeycar/donkeycar/parts/actuator.py`:
                 def get_bus():
                     return busnum
                 I2C.get_default_bus = get_bus
-           self.pwm = Adafruit_PCA9685.PCA9685(address=address)
+            self.pwm = Adafruit_PCA9685.PCA9685(address=address)
             self.pwm.set_pwm_freq(freq)
             time.sleep(init_delay) # "Tamiya TBLE-02" makes a little leap otherwise
 
