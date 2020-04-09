@@ -1,3 +1,5 @@
+Add this class to the file located at `donkeycar/donkeycar/parts/actuator.py`:
+
     class Diff_PCA9685:
         '''
         Motor controlled with an L298N hbridge from the GPIO pins of a PC9685
@@ -42,3 +44,18 @@
                 self.pwm.set_pwm(self.channel_speed, 0, self.throttle)
                 self.pwm.set_pwm(self.channel_forward, 0, 0)
                 self.pwm.set_pwm(self.channel_backward, 0, 4095)
+
+Add this option to the `DRIVE_TRAIN_TYPE` configurations in the file `manage.py` located at your "donkeycar_instance" directory:
+
+    elif cfg.DRIVE_TRAIN_TYPE == "PWM_TWO_WHEEL":
+        from donkeycar.parts.actuator import TwoWheelSteeringThrottle, Diff_PCA9685
+
+        left_motor = Diff_PCA9685(cfg.LEFT_FWD_CHANNEL, cfg.LEFT_BWD_CHANNEL, cfg.LEFT_SPD_CHANNEL)
+        right_motor = Diff_PCA9685(cfg.RIGHT_FWD_CHANNEL, cfg.RIGHT_BWD_CHANNEL, cfg.RIGHT_SPD_CHANNEL)
+        two_wheel_control = TwoWheelSteeringThrottle()
+        V.add(two_wheel_control, 
+                inputs=['throttle', 'angle'],
+                outputs=['left_motor_speed', 'right_motor_speed'])
+
+        V.add(left_motor, inputs=['left_motor_speed'])
+        V.add(right_motor, inputs=['right_motor_speed'])
