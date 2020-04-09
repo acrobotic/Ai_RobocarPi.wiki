@@ -45,7 +45,7 @@ Add this class to the file located at `donkeycar/donkeycar/parts/actuator.py`:
                 self.pwm.set_pwm(self.channel_forward, 0, 0)
                 self.pwm.set_pwm(self.channel_backward, 0, 4095)
 
-Add this option to the `DRIVE_TRAIN_TYPE` configurations in the file `manage.py` located at your "donkeycar_instance" directory:
+Add this option to the `DRIVE_TRAIN_TYPE` configurations in the file `manage.py` located at your "donkeycar instance" directory:
 
     elif cfg.DRIVE_TRAIN_TYPE == "PWM_TWO_WHEEL":
         from donkeycar.parts.actuator import TwoWheelSteeringThrottle, Diff_PCA9685
