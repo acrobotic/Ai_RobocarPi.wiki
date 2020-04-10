@@ -44,6 +44,10 @@ Add this class to the file located at `donkeycar/donkeycar/parts/actuator.py`:
                 self.pwm.set_pwm(self.channel_speed, 0, self.throttle)
                 self.pwm.set_pwm(self.channel_forward, 0, 0)
                 self.pwm.set_pwm(self.channel_backward, 0, 4095)
+            else:
+                self.pwm.set_pwm(self.channel_speed, 0, 0)
+                self.pwm.set_pwm(self.channel_forward, 0, 0)
+                self.pwm.set_pwm(self.channel_backward, 0, 0)
 
 Add this option to the `DRIVE_TRAIN_TYPE` configurations in the file `manage.py` located at your Donkeycar _instance_ directory:
 
